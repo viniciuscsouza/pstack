@@ -33,6 +33,10 @@ O port não tenta copiar cada detalhe do pstack original. Ele preserva o que fun
 
 ## Como instalar
 
+Há duas formas: copiar ou criar um symlink manualmente, ou usar o CLI [`skills`](https://github.com/vercel-labs/skills) da Vercel Labs.
+
+### Instalação manual
+
 Copie ou crie um symlink da pasta `hardmode/` no diretório de skills do seu agente. A pasta inteira precisa ser preservada: os arquivos internos são referenciados por caminhos relativos ao `SKILL.md`.
 
 Exemplo com Claude Code:
@@ -49,7 +53,47 @@ mkdir -p .claude/skills
 ln -s "$(pwd)/hardmode" .claude/skills/hardmode
 ```
 
-Caminhos comuns:
+### Instalação com `npx skills`
+
+O CLI `skills` instala a skill no diretório correto de cada agente e registra a origem no `skills-lock.json` do projeto. Ele requer Node.js 22.20 ou superior.
+
+Instalação rápida:
+```bash
+npx skills add viniciuscsouza/pstack --skill hardmode
+```
+
+Caso não funcione acesse o diretório do projeto onde o hardmode será usado, rode:
+
+```bash
+npx skills add https://github.com/viniciuscsouza/pstack/tree/main/hardmode -a opencode -y
+```
+
+Troque `opencode` pelo agente desejado, como `claude-code`, `codex`, `cursor` ou `antigravity`. Para instalar em mais de um agente, repita a opção `-a`:
+
+```bash
+npx skills add https://github.com/viniciuscsouza/pstack/tree/main/hardmode \
+  -a opencode -a claude-code -y
+```
+
+Para listar a skill sem instalar:
+
+```bash
+npx skills add https://github.com/viniciuscsouza/pstack/tree/main/hardmode --list
+```
+
+Também é possível apontar para um clone local:
+
+```bash
+npx skills add /caminho/para/pstack/hardmode -a opencode -y
+```
+
+O CLI instala a pasta inteira no diretório do agente. Em OpenCode, Codex e Cursor, o destino padrão do projeto é `./.agents/skills/hardmode`; no Claude Code, é `./.claude/skills/hardmode`. O OpenCode lê `.agents/skills` como caminho de compatibilidade, então não é preciso mover a pasta para `.opencode/skills`. Adicione `-g` para instalar no escopo global do usuário.
+
+Depois da instalação, use `npx skills list` para conferir o que foi instalado e `npx skills check` ou `npx skills update hardmode` para verificar atualizações.
+
+O `SKILL.md` deste repositório fica em `hardmode/`, fora dos diretórios de descoberta padrão do CLI. Por isso, a URL direta da subpasta é a forma mais explícita de instalar. O atalho `viniciuscsouza/pstack` também encontra a skill por busca recursiva, mas depende dessa regra de fallback.
+
+### Caminhos comuns
 
 | Agente | Onde instalar |
 | :--- | :--- |
