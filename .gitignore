@@ -1,0 +1,34 @@
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ambiente local e segredos
+.env
+.env.local
+.env.*.local
+
+# Artefatos locais do hardmode
+decisions.tsv
+.audit/
+*.log
+*.tmp
+
+# Artefatos de profiling e traces
+*.cpuprofile
+*.heapsnapshot
+*.trace
